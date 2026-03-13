@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GoldVault – Digital Gold & Silver Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Material+Icons" rel="stylesheet"/>
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F5E27A;
+  --gold-dark: #A67C00;
+  --silver: #9BA7C0;
+  --silver-light: #C8D4E8;
+  --silver-dark: #5A6474;
+  --bg: #0A0906;
+  --bg2: #100E09;
+  --card: #161209;
+  --card2: #1E1912;
+  --border: rgba(212,175,55,0.12);
+  --text: #F5EDD8;
+  --text2: #9E9480;
+  --text3: #5C5545;
+  --green: #3FB68B;
+  --red: #E05252;
+  --purple: #7C6FCD;
+  --font-h: 'Playfair Display', serif;
+  --font-b: 'DM Sans', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  font-family: var(--font-b);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── SPLASH ── */
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,0.08), transparent),
+              radial-gradient(ellipse 50% 40% at 80% 80%, rgba(155,167,192,0.05), transparent),
+              var(--bg);
+}
+
+.logo-mark {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, #D4AF37, #A67C00);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 40px rgba(212,175,55,0.35), 0 0 0 1px rgba(212,175,55,0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.splash h1 {
+  font-family: var(--font-h);
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E27A 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.splash p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  margin-bottom: 60px;
+}
+
+/* ── ARCHITECTURE DIAGRAM ── */
+.arch-title {
+  font-family: var(--font-h);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+
+.arch-layer {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+
+  &:last-child { border-right: none; }
+  &:hover { background: rgba(212,175,55,0.04); }
+}
+
+.arch-icon {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.arch-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.arch-badge.angular { background: rgba(221,0,49,0.15); color: #DD0031; }
+.arch-badge.python { background: rgba(55,118,171,0.15); color: #3776AB; }
+.arch-badge.java { background: rgba(237,115,38,0.15); color: #ED7326; }
+.arch-badge.postgres { background: rgba(51,103,145,0.15); color: #336791; }
+
+.arch-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+.arch-sub {
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── PHONES MOCKUP ── */
+.phones-section {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.phone-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-weight: 600;
+}
+
+.phone-frame {
+  width: 240px;
+  min-height: 480px;
+  background: var(--card);
+  border-radius: 36px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.04),
+              inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.phone-notch {
+  width: 80px; height: 22px;
+  background: var(--bg);
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── DASHBOARD SCREEN ── */
+.screen-dashboard {
+  padding: 0 16px 20px;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 0;
+}
+
+.dash-greeting { font-size: 11px; color: var(--text2); }
+.dash-name { font-family: var(--font-h); font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.1; }
+
+.live-badge {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(63,182,139,0.12);
+  color: var(--green);
+  font-size: 9px; font-weight: 700;
+  padding: 4px 8px; border-radius: 20px;
+  letter-spacing: 1px;
+}
+.live-dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.5; }
+}
+
+.portfolio-card {
+  background: linear-gradient(150deg, #1A1206, #271C08, #1A1206);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(212,175,55,0.2);
+  box-shadow: 0 8px 30px rgba(212,175,55,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-card::after {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
+  border-radius: 50%;
+}
+
+.pc-label { font-size: 10px; color: rgba(212,175,55,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.pc-value { font-family: var(--font-h); font-size: 30px; font-weight: 700; color: #fff; margin: 4px 0; }
+.pc-pnl { font-size: 12px; color: var(--green); display: flex; align-items: center; gap: 3px; margin-bottom: 14px; }
+
+.pc-holdings { display: flex; gap: 8px; }
+.pc-hold {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.04); border-radius: 10px; padding: 8px;
+}
+
+.metal-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.gold-dot { background: #D4AF37; box-shadow: 0 0 6px #D4AF37; }
+.silver-dot { background: #9BA7C0; box-shadow: 0 0 6px #9BA7C0; }
+
+.hold-info { display: flex; flex-direction: column; }
+.hold-name { font-size: 9px; color: rgba(255,255,255,0.4); }
+.hold-g { font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 600; }
+.hold-val { font-size: 11px; color: #fff; font-weight: 700; margin-left: auto; }
+
+.section-hd {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 0 0 10px;
+  font-size: 14px; font-weight: 700; color: var(--text);
+  font-family: var(--font-h);
+}
+.see-all { font-size: 11px; color: var(--gold); text-decoration: none; font-weight: 500; }
+
+.price-cards { display: flex; gap: 10px; margin-bottom: 18px; }
+
+.price-card {
+  flex: 1; border-radius: 14px; padding: 12px;
+  cursor: pointer; transition: transform 0.2s;
+}
+.price-card:active { transform: scale(0.97); }
+
+.pc-gold { background: linear-gradient(160deg, #FFF8E1, #FDE68A); border: 1px solid rgba(212,175,55,0.3); }
+.pc-silver { background: linear-gradient(160deg, #F0F4FA, #DDE5F0); border: 1px solid rgba(155,167,192,0.4); }
+
+.pch { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.pch-icon { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.pch-info { flex: 1; }
+.pch-name { font-size: 11px; font-weight: 700; color: #1e293b; display: block; }
+.pch-sub { font-size: 9px; color: #64748b; }
+.pch-chg { font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 10px; }
+.up { background: rgba(34,197,94,0.15); color: #16a34a; }
+.dn { background: rgba(239,68,68,0.15); color: #dc2626; }
+
+.pc-price { font-family: var(--font-h); font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.gold-price-text { color: #92400e; }
+.silver-price-text { color: #334155; }
+
+.pc-btns { display: flex; gap: 6px; }
+.btn-buy, .btn-sell {
+  flex: 1; padding: 6px; border-radius: 7px; font-size: 11px; font-weight: 700; border: none; cursor: pointer;
+}
+.gold-buy { background: #D97706; color: #fff; }
+.gold-sell { background: rgba(217,119,6,0.12); color: #D97706; border: 1px solid #D97706!important; }
+.silver-buy { background: #475569; color: #fff; }
+.silver-sell { background: rgba(71,85,105,0.12); color: #475569; border: 1px solid #475569!important; }
+
+.ai-banner {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #0F172A, #1E293B);
+  border-radius: 12px; padding: 12px;
+  border: 1px solid rgba(99,102,241,0.25);
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+.ai-ico { font-size: 20px; width: 34px; height: 34px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.ai-cnt { flex: 1; }
+.ai-lbl { font-size: 9px; color: #818cf8; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; display: block; margin-bottom: 2px; }
+.ai-msg { font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.quick-acts { display: flex; gap: 8px; margin-bottom: 18px; }
+.qa-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.qa-ico { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.qa-ico.q1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.qa-ico.q2 { background: linear-gradient(135deg, #94a3b8, #475569); }
+.qa-ico.q3 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.qa-ico.q4 { background: linear-gradient(135deg, #ec4899, #be185d); }
+.qa-lbl { font-size: 9px; font-weight: 600; color: var(--text2); }
+
+/* ── TRADE SCREEN ── */
+.screen-trade { padding: 0; }
+
+.trade-hdr {
+  background: linear-gradient(160deg, #C8960C, #A67C00);
+  padding: 20px 16px 24px;
+}
+.th-back { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 10px; cursor: pointer; }
+.th-title { font-family: var(--font-h); font-size: 22px; color: #fff; font-weight: 700; }
+.th-sub { font-size: 11px; color: rgba(255,255,255,0.6); }
+.th-timer { background: rgba(0,0,0,0.2); display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 20px; font-size: 11px; color: rgba(255,255,255,0.8); margin-top: 8px; }
+
+.price-bar {
+  background: var(--card2); padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.pb-label { font-size: 11px; color: var(--text2); }
+.pb-price { font-family: var(--font-h); font-size: 24px; font-weight: 700; color: var(--gold); }
+.pb-small { font-size: 12px; color: var(--text2); font-weight: 400; }
+.pb-tag { font-size: 10px; color: var(--text3); }
+
+.mode-toggle {
+  display: flex; margin: 14px 16px;
+  background: var(--card2); border-radius: 12px; padding: 3px;
+  border: 1px solid var(--border);
+}
+.mt-btn {
+  flex: 1; padding: 9px; text-align: center;
+  font-size: 13px; font-weight: 700; border-radius: 9px;
+  cursor: pointer; transition: all 0.2s;
+  color: var(--text2);
+}
+.mt-btn.active-buy { background: linear-gradient(135deg, #D4AF37, #A67C00); color: #000; }
+.mt-btn.active-sell { background: linear-gradient(135deg, #E05252, #B02020); color: #fff; }
+
+.trade-form { padding: 0 16px 16px; }
+
+.input-mode-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.im-label { font-size: 11px; color: var(--text2); }
+.im-toggle { display: flex; gap: 6px; }
+.im-opt {
+  font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 10px; cursor: pointer; color: var(--text2);
+}
+.im-opt.active { background: rgba(212,175,55,0.15); color: var(--gold); }
+
+.amount-box {
+  background: var(--card2); border-radius: 14px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.amt-prefix { font-family: var(--font-h); font-size: 22px; color: var(--gold); }
+.amt-input { background: transparent; border: none; outline: none; font-family: var(--font-h); font-size: 22px; color: var(--text); flex: 1; width: 100%; }
+
+.presets { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.preset-btn {
+  flex: 1; min-width: 50px;
+  background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.2);
+  color: var(--gold); border-radius: 8px; padding: 7px 4px;
+  font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
+  transition: all 0.2s;
+}
+.preset-btn:hover { background: rgba(212,175,55,0.12); }
+
+.breakdown {
+  background: var(--card2); border-radius: 12px; padding: 14px;
+  border: 1px solid var(--border); margin-bottom: 14px;
+}
+.bd-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: var(--text2); }
+.bd-row:last-child { margin-bottom: 0; padding-top: 8px; border-top: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 13px; }
+.bd-highlight { color: var(--gold); font-weight: 600; }
+
+.trade-btn {
+  width: 100%; padding: 16px;
+  border-radius: 14px; border: none;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #D4AF37, #A67C00);
+  color: #000;
+  box-shadow: 0 6px 20px rgba(212,175,55,0.3);
+  transition: all 0.2s;
+}
+.trade-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(212,175,55,0.4); }
+
+.security-note {
+  text-align: center; font-size: 10px; color: var(--text3);
+  margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+
+/* ── AI ADVISOR SCREEN ── */
+.screen-ai { padding: 16px; }
+
+.ai-screen-hdr {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.ai-av { width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #4338ca); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.ai-hdr-txt h3 { font-family: var(--font-h); font-size: 16px; color: var(--text); }
+.ai-hdr-txt p { font-size: 10px; color: var(--text2); }
+
+.chat-bubble {
+  border-radius: 14px; padding: 12px; margin-bottom: 10px; font-size: 12px; line-height: 1.5;
+}
+.cb-ai { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 14px 14px 14px 4px; }
+.cb-user { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.2); color: var(--text); margin-left: 20px; border-radius: 14px 14px 4px 14px; text-align: right; }
+.cb-label { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; }
+
+.sentiment-cards { display: flex; gap: 8px; margin-bottom: 14px; }
+.sentiment-card { flex: 1; background: var(--card2); border-radius: 12px; padding: 10px; border: 1px solid var(--border); }
+.sc-metal { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--text3); text-transform: uppercase; margin-bottom: 4px; }
+.sc-signal { font-size: 13px; font-weight: 700; }
+.bullish { color: var(--green); }
+.bearish { color: var(--red); }
+.sc-conf { font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+.ai-input-row { display: flex; gap: 8px; margin-top: 14px; }
+.ai-input {
+  flex: 1; background: var(--card2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px;
+  font-size: 12px; color: var(--text); outline: none;
+}
+.ai-send { width: 38px; height: 38px; background: linear-gradient(135deg, #6366f1, #4338ca); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 16px; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: sticky; bottom: 0;
+  display: flex;
+  background: rgba(22,18,9,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 10px 0 16px;
+}
+.bn-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+.bn-ico { font-size: 20px; }
+.bn-lbl { font-size: 9px; font-weight: 600; color: var(--text3); letter-spacing: 0.5px; }
+.bn-item.active .bn-ico, .bn-item.active .bn-lbl { color: var(--gold); }
+
+/* ── FEATURE CARDS ── */
+.features-section { max-width: 900px; width: 100%; padding: 0 20px 60px; }
+.feat-title { font-family: var(--font-h); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; opacity: 0.7; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.feat-card {
+  background: var(--card); border-radius: 16px; padding: 20px;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, transform 0.2s;
+}
+.feat-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-2px); }
+.feat-ico { font-size: 24px; margin-bottom: 12px; }
+.feat-name { font-family: var(--font-h); font-size: 15px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+.feat-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.feat-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.feat-tag { font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.ft-angular { background: rgba(221,0,49,0.12); color: #DD0031; }
+.ft-python { background: rgba(55,118,171,0.12); color: #3776AB; }
+.ft-java { background: rgba(237,115,38,0.12); color: #ED7326; }
+.ft-pg { background: rgba(51,103,145,0.12); color: #336791; }
+.ft-ai { background: rgba(99,102,241,0.12); color: #818CF8; }
+
+/* ── TABS ── */
+.tab-bar { display: flex; gap: 6px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; }
+.tab-btn {
+  padding: 9px 20px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text2); transition: all 0.2s;
+}
+.tab-btn.active { background: linear-gradient(135deg, #D4AF37, #A67C00); color: #000; border-color: transparent; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Shimmer loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="splash">
+  <div class="logo-mark">⚜️</div>
+  <h1>GoldVault</h1>
+  <p>Trade Digital Gold & Silver — Powered by AI</p>
+
+  <!-- Architecture -->
+  <div class="arch-title">Full-Stack Architecture</div>
+  <div class="arch-grid">
+    <div class="arch-layer">
+      <div class="arch-icon">📱</div>
+      <div class="arch-badge angular">Angular</div>
+      <div class="arch-name">Frontend</div>
+      <div class="arch-sub">Angular 17 + HTML/CSS/TypeScript · Android PWA</div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-icon">🤖</div>
+      <div class="arch-badge python">Python</div>
+      <div class="arch-name">AI Middleware</div>
+      <div class="arch-sub">FastAPI + LangChain + Claude/GPT · RAG Pipeline</div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-icon">☕</div>
+      <div class="arch-badge java">Java</div>
+      <div class="arch-name">Backend</div>
+      <div class="arch-sub">Spring Boot 3 · REST API · JWT Auth · Redis</div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-icon">🗄️</div>
+      <div class="arch-badge postgres">pgAdmin</div>
+      <div class="arch-name">Database</div>
+      <div class="arch-sub">PostgreSQL + pgVector · pgAdmin 4 · Flyway</div>
+    </div>
+  </div>
+
+  <!-- Screen Tabs -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showScreen('dash')">📊 Dashboard</button>
+    <button class="tab-btn" onclick="showScreen('trade')">💰 Trade Gold</button>
+    <button class="tab-btn" onclick="showScreen('silver')">🥈 Trade Silver</button>
+    <button class="tab-btn" onclick="showScreen('ai')">🤖 AI Advisor</button>
+  </div>
+
+  <!-- Phone Mockups -->
+  <div class="phones-section">
+
+    <!-- SCREEN 1: Dashboard -->
+    <div class="phone-wrap">
+      <div class="phone-label">Live App Screen</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+
+        <!-- Dashboard Screen -->
+        <div id="screen-dash" class="screen active screen-dashboard">
+          <div class="dash-header">
+            <div>
+              <div class="dash-greeting">Good Morning,</div>
+              <div class="dash-name">Arjun 👋</div>
+            </div>
+            <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+          </div>
+
+          <div class="portfolio-card">
+            <div class="pc-label">Portfolio Value</div>
+            <div class="pc-value">₹48,250</div>
+            <div class="pc-pnl">▲ ₹1,820 (3.9%) Today</div>
+            <div class="pc-holdings">
+              <div class="pc-hold">
+                <div class="metal-dot gold-dot"></div>
+                <div class="hold-info">
+                  <span class="hold-name">Gold</span>
+                  <span class="hold-g">2.4518g</span>
+                </div>
+                <div class="hold-val">₹38,120</div>
+              </div>
+              <div style="width:1px;background:rgba(255,255,255,0.08);flex-shrink:0"></div>
+              <div class="pc-hold">
+                <div class="metal-dot silver-dot"></div>
+                <div class="hold-info">
+                  <span class="hold-name">Silver</span>
+                  <span class="hold-g">134.20g</span>
+                </div>
+                <div class="hold-val">₹10,130</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-hd">Live Prices <span class="see-all">See All</span></div>
+          <div class="price-cards">
+            <div class="price-card pc-gold">
+              <div class="pch">
+                <div class="pch-icon">🥇</div>
+                <div class="pch-info">
+                  <span class="pch-name">Digital Gold</span>
+                  <span class="pch-sub">24K 99.9%</span>
+                </div>
+                <span class="pch-chg up">▲ 0.73%</span>
+              </div>
+              <div class="pc-price gold-price-text">₹6,245<small style="font-size:11px;opacity:0.6">/g</small></div>
+              <div class="pc-btns">
+                <button class="btn-buy gold-buy">Buy</button>
+                <button class="btn-sell gold-sell">Sell</button>
+              </div>
+            </div>
+            <div class="price-card pc-silver">
+              <div class="pch">
+                <div class="pch-icon">🥈</div>
+                <div class="pch-info">
+                  <span class="pch-name">Digital Silver</span>
+                  <span class="pch-sub">99.9%</span>
+                </div>
+                <span class="pch-chg dn">▼ 1.12%</span>
+              </div>
+              <div class="pc-price silver-price-text">₹75.30<small style="font-size:11px;opacity:0.6">/g</small></div>
+              <div class="pc-btns">
+                <button class="btn-buy silver-buy">Buy</button>
+                <button class="btn-sell silver-sell">Sell</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-banner">
+            <div class="ai-ico">🤖</div>
+            <div class="ai-cnt">
+              <span class="ai-lbl">AI Market Insight</span>
+              <p class="ai-msg">Gold showing bullish momentum. Fed rate pause may push gold higher this week.</p>
+            </div>
+            <span style="color:#818cf8;font-size:16px">›</span>
+          </div>
+
+          <div class="section-hd">Quick Actions</div>
+          <div class="quick-acts">
+            <div class="qa-btn"><div class="qa-ico q1">🛒</div><span class="qa-lbl">Buy Gold</span></div>
+            <div class="qa-btn"><div class="qa-ico q2">🛒</div><span class="qa-lbl">Buy Silver</span></div>
+            <div class="qa-btn"><div class="qa-ico q3">📦</div><span class="qa-lbl">Redeem</span></div>
+            <div class="qa-btn"><div class="qa-ico q4">🎁</div><span class="qa-lbl">Gift</span></div>
+          </div>
+        </div>
+
+        <!-- Trade Gold Screen -->
+        <div id="screen-trade" class="screen screen-trade">
+          <div class="trade-hdr">
+            <div class="th-back">‹</div>
+            <div class="th-title">🥇 Digital Gold</div>
+            <div class="th-sub">24K · 99.9% Pure</div>
+            <div class="th-timer">🔄 Refreshes in 28s</div>
+          </div>
+          <div class="price-bar">
+            <div>
+              <div class="pb-label">Live Price</div>
+              <div class="pb-price">₹6,245.50<span class="pb-small">/g</span></div>
+            </div>
+            <div class="pb-tag">Incl. all taxes</div>
+          </div>
+          <div class="mode-toggle">
+            <div class="mt-btn active-buy">➕ Buy</div>
+            <div class="mt-btn" style="color:var(--text2)">➖ Sell</div>
+          </div>
+          <div class="trade-form">
+            <div class="input-mode-row">
+              <span class="im-label">Enter in</span>
+              <div class="im-toggle">
+                <span class="im-opt active">₹ Amount</span>
+                <span style="color:var(--text3)">|</span>
+                <span class="im-opt">Grams</span>
+              </div>
+            </div>
+            <div class="amount-box">
+              <span class="amt-prefix">₹</span>
+              <input class="amt-input" value="1,000" readonly/>
+            </div>
+            <div class="presets">
+              <div class="preset-btn">₹100</div>
+              <div class="preset-btn">₹500</div>
+              <div class="preset-btn" style="background:rgba(212,175,55,0.15);border-color:var(--gold);">₹1K</div>
+              <div class="preset-btn">₹5K</div>
+            </div>
+            <div class="breakdown">
+              <div class="bd-row"><span>You will get</span><span class="bd-highlight">0.1601g of Gold</span></div>
+              <div class="bd-row"><span>Metal value</span><span>₹971.00</span></div>
+              <div class="bd-row"><span>GST (3%)</span><span>₹29.13</span></div>
+              <div class="bd-row"><span>Total payable</span><span>₹1,000.13</span></div>
+            </div>
+            <button class="trade-btn">Buy Gold →</button>
+            <div class="security-note">🔒 Secured by SafeGold · 24K certified</div>
+          </div>
+        </div>
+
+        <!-- Trade Silver Screen -->
+        <div id="screen-silver" class="screen screen-trade">
+          <div class="trade-hdr" style="background:linear-gradient(160deg,#5A6474,#3D4555)">
+            <div class="th-back">‹</div>
+            <div class="th-title">🥈 Digital Silver</div>
+            <div class="th-sub">99.9% Pure</div>
+            <div class="th-timer">🔄 Refreshes in 22s</div>
+          </div>
+          <div class="price-bar">
+            <div>
+              <div class="pb-label">Live Price</div>
+              <div class="pb-price" style="color:var(--silver-light)">₹75.30<span class="pb-small">/g</span></div>
+            </div>
+            <div class="pb-tag">Incl. all taxes</div>
+          </div>
+          <div class="mode-toggle">
+            <div class="mt-btn" style="background:linear-gradient(135deg,#94a3b8,#475569);color:#fff">➕ Buy</div>
+            <div class="mt-btn" style="color:var(--text2)">➖ Sell</div>
+          </div>
+          <div class="trade-form">
+            <div class="input-mode-row">
+              <span class="im-label">Enter in</span>
+              <div class="im-toggle">
+                <span class="im-opt" style="background:rgba(148,163,184,0.12);color:var(--silver)">₹ Amount</span>
+                <span style="color:var(--text3)">|</span>
+                <span class="im-opt active" style="background:rgba(148,163,184,0.12);color:var(--silver)">Grams</span>
+              </div>
+            </div>
+            <div class="amount-box" style="border-color:rgba(148,163,184,0.25)">
+              <span class="amt-prefix" style="color:var(--silver)"></span>
+              <input class="amt-input" value="100" readonly/>
+              <span style="color:var(--silver);font-family:var(--font-h);font-size:22px">g</span>
+            </div>
+            <div class="breakdown">
+              <div class="bd-row"><span>You will get</span><span style="color:var(--silver);font-weight:600">100g of Silver</span></div>
+              <div class="bd-row"><span>Metal value</span><span>₹7,530.00</span></div>
+              <div class="bd-row"><span>GST (3%)</span><span>₹225.90</span></div>
+              <div class="bd-row"><span>Total payable</span><span>₹7,755.90</span></div>
+            </div>
+            <button class="trade-btn" style="background:linear-gradient(135deg,#94a3b8,#475569);box-shadow:0 6px 20px rgba(71,85,105,0.3)">Buy Silver →</button>
+            <div class="security-note">🔒 Secured & insured vault · BIS certified</div>
+          </div>
+        </div>
+
+        <!-- AI Advisor Screen -->
+        <div id="screen-ai" class="screen screen-ai">
+          <div class="ai-screen-hdr">
+            <div class="ai-av">🤖</div>
+            <div class="ai-hdr-txt">
+              <h3>AI Gold Advisor</h3>
+              <p>Powered by Claude · GPT-4o</p>
+            </div>
+          </div>
+
+          <div class="sentiment-cards">
+            <div class="sentiment-card">
+              <div class="sc-metal">Gold</div>
+              <div class="sc-signal bullish">📈 BULLISH</div>
+              <div class="sc-conf">Confidence: 78%</div>
+            </div>
+            <div class="sentiment-card">
+              <div class="sc-metal">Silver</div>
+              <div class="sc-signal bearish">📉 BEARISH</div>
+              <div class="sc-conf">Confidence: 62%</div>
+            </div>
+          </div>
+
+          <div class="chat-bubble cb-ai">
+            <div class="cb-label">AI Advisor</div>
+            Gold is showing strong momentum. The Fed's recent comments suggest rates may stay elevated, which historically supports gold prices. Consider accumulating on dips below ₹6,200/g. 🟡
+          </div>
+          <div class="chat-bubble cb-user">
+            <div class="cb-label">You</div>
+            Should I buy silver too?
+          </div>
+          <div class="chat-bubble cb-ai">
+            <div class="cb-label">AI Advisor</div>
+            Silver faces short-term headwinds due to weak industrial demand from China. However, the gold:silver ratio at 82:1 suggests silver is undervalued long-term. Consider a 70:30 Gold/Silver split. ⚖️
+          </div>
+
+          <div class="ai-input-row">
+            <input class="ai-input" placeholder="Ask about gold & silver..." value="What's the price target?"/>
+            <button class="ai-send">➤</button>
+          </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+          <div class="bn-item active" onclick="showScreen('dash')"><span class="bn-ico">🏠</span><span class="bn-lbl">Home</span></div>
+          <div class="bn-item" onclick="showScreen('trade')"><span class="bn-ico">📈</span><span class="bn-lbl">Trade</span></div>
+          <div class="bn-item"><span class="bn-ico">💼</span><span class="bn-lbl">Portfolio</span></div>
+          <div class="bn-item" onclick="showScreen('ai')"><span class="bn-ico">🤖</span><span class="bn-lbl">AI Advisor</span></div>
+          <div class="bn-item"><span class="bn-ico">👤</span><span class="bn-lbl">Profile</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Grid -->
+  <div class="features-section">
+    <div class="feat-title">What's Included</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-ico">📱</div>
+        <div class="feat-name">Angular Frontend</div>
+        <div class="feat-desc">Full PWA with offline support, mobile-first design, lazy loading, route guards, and real-time WebSocket price feeds.</div>
+        <div class="feat-tags"><span class="feat-tag ft-angular">Angular 17</span><span class="feat-tag ft-angular">TypeScript</span><span class="feat-tag ft-angular">SCSS</span></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">🤖</div>
+        <div class="feat-name">AI Market Intelligence</div>
+        <div class="feat-desc">LangChain + Claude/GPT for market analysis, RAG with pgVector, daily insights, price prediction, and conversational advisor.</div>
+        <div class="feat-tags"><span class="feat-tag ft-python">FastAPI</span><span class="feat-tag ft-ai">LangChain</span><span class="feat-tag ft-ai">Claude API</span></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">☕</div>
+        <div class="feat-name">Spring Boot Backend</div>
+        <div class="feat-desc">JWT auth, trade execution engine, wallet service, vault integration (SafeGold), Razorpay payments, and Flyway migrations.</div>
+        <div class="feat-tags"><span class="feat-tag ft-java">Spring Boot 3</span><span class="feat-tag ft-java">Java 21</span><span class="feat-tag ft-java">JPA</span></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">🗄️</div>
+        <div class="feat-name">PostgreSQL + pgVector</div>
+        <div class="feat-desc">Full schema with trades, portfolios, wallets, pgvector embeddings for RAG, audit logs, and pgAdmin 4 management.</div>
+        <div class="feat-tags"><span class="feat-tag ft-pg">PostgreSQL 16</span><span class="feat-tag ft-pg">pgVector</span><span class="feat-tag ft-pg">pgAdmin 4</span></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">🔒</div>
+        <div class="feat-name">Security & KYC</div>
+        <div class="feat-desc">JWT + refresh tokens, KYC flow with PAN/Aadhaar verification, 2FA, trade limits, AML compliance, and audit trail.</div>
+        <div class="feat-tags"><span class="feat-tag ft-java">Spring Security</span><span class="feat-tag ft-angular">Auth Guards</span></div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">🐳</div>
+        <div class="feat-name">Docker Deployment</div>
+        <div class="feat-desc">Full docker-compose stack with Nginx, Redis caching, health checks, volume persistence, and environment configs.</div>
+        <div class="feat-tags"><span class="feat-tag ft-pg">Docker</span><span class="feat-tag ft-python">Redis</span><span class="feat-tag ft-angular">Nginx</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('screen-' + name).classList.add('active');
+
+  const tabMap = { dash: 0, trade: 1, silver: 1, ai: 3 };
+  const tabs = document.querySelectorAll('.tab-btn');
+  const tabIdx = { dash: 0, trade: 1, silver: 2, ai: 3 };
+  if (tabs[tabIdx[name]]) tabs[tabIdx[name]].classList.add('active');
+
+  const bnMap = { dash: 0, trade: 1, ai: 3 };
+  const bns = document.querySelectorAll('.bn-item');
+  if (bnMap[name] !== undefined) bns[bnMap[name]].classList.add('active');
+}
+
+// Animate price changes
+function animatePrices() {
+  const goldBase = 6245.50;
+  const silverBase = 75.30;
+
+  setInterval(() => {
+    const gDelta = (Math.random() - 0.48) * 8;
+    const sDelta = (Math.random() - 0.52) * 0.3;
+
+    document.querySelectorAll('.pb-price').forEach((el, i) => {
+      if (i === 0) {
+        const newP = (goldBase + gDelta).toFixed(2);
+        el.innerHTML = `₹${parseFloat(newP).toLocaleString('en-IN')}<span class="pb-small">/g</span>`;
+      }
+    });
+  }, 5000);
+}
+
+animatePrices();
+</script>
+</body>
+</html>

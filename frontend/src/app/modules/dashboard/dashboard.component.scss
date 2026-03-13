@@ -1,0 +1,530 @@
+/* Dashboard Styles - Luxury Gold & Silver Trading App */
+@import '../../shared/styles/variables';
+
+.dashboard {
+  padding: 0 16px 100px;
+  background: var(--bg-primary);
+  min-height: 100vh;
+
+  // Header
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0 16px;
+
+    .greeting-section {
+      .greeting-time {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: 0;
+        font-family: 'Cormorant Garamond', serif;
+      }
+      .user-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 2px 0 8px;
+        font-family: 'Playfair Display', serif;
+      }
+      .market-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+
+        &.open {
+          background: rgba(34, 197, 94, 0.15);
+          color: #22c55e;
+        }
+
+        .dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: currentColor;
+          animation: blink 1.5s infinite;
+        }
+      }
+    }
+
+    .notification-icon {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+
+      .material-icons { font-size: 22px; color: var(--text-primary); }
+      .notif-dot {
+        position: absolute;
+        top: 8px; right: 8px;
+        width: 8px; height: 8px;
+        background: #f59e0b;
+        border-radius: 50%;
+        border: 2px solid var(--bg-primary);
+      }
+    }
+  }
+
+  // Portfolio Card
+  .portfolio-card {
+    background: linear-gradient(135deg, #1a1008 0%, #2d1f0a 50%, #1a1008 100%);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(212,175,55,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .portfolio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+
+      .portfolio-label {
+        font-size: 12px;
+        color: rgba(255,255,255,0.6);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .portfolio-menu {
+        color: rgba(255,255,255,0.5);
+        cursor: pointer;
+        font-size: 20px;
+      }
+    }
+
+    .portfolio-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-pnl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+
+      &.positive { color: #4ade80; }
+      &.negative { color: #f87171; }
+
+      .pnl-arrow { font-size: 16px; }
+    }
+
+    .portfolio-breakdown {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .breakdown-item {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .metal-dot {
+          width: 10px; height: 10px;
+          border-radius: 50%;
+          flex-shrink: 0;
+
+          &.gold-dot { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+          &.silver-dot { background: #94a3b8; box-shadow: 0 0 6px #94a3b8; }
+        }
+
+        div {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+
+          .metal-name { font-size: 11px; color: rgba(255,255,255,0.5); }
+          .metal-grams { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; }
+        }
+
+        .metal-value {
+          font-size: 13px;
+          font-weight: 600;
+          color: #fff;
+        }
+      }
+
+      .breakdown-divider {
+        width: 1px;
+        height: 36px;
+        background: rgba(255,255,255,0.15);
+      }
+    }
+  }
+
+  // Section Title
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 12px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: 'Playfair Display', serif;
+      margin: 0;
+    }
+
+    .see-all {
+      font-size: 13px;
+      color: var(--gold-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .live-dot-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #22c55e;
+      letter-spacing: 1px;
+
+      .live-dot {
+        width: 7px; height: 7px;
+        background: #22c55e;
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+    }
+  }
+
+  // Price Cards
+  .price-cards {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+
+    .price-card {
+      flex: 1;
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+
+      &:active { transform: scale(0.97); }
+
+      &.gold-card {
+        background: linear-gradient(160deg, #fef3c7 0%, #fde68a 100%);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+
+        .metal-price { color: #92400e; }
+        .btn-buy { background: #d97706; color: #fff; }
+        .btn-sell { background: rgba(217, 119, 6, 0.15); color: #d97706; border: 1px solid #d97706; }
+        .range-fill { background: #d97706; }
+      }
+
+      &.silver-card {
+        background: linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 100%);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+
+        .metal-price { color: #334155; }
+        .btn-buy { background: #475569; color: #fff; }
+        .btn-sell { background: rgba(71, 85, 105, 0.12); color: #475569; border: 1px solid #475569; }
+        .range-fill { background: #64748b; }
+      }
+
+      .price-card-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+
+        .metal-icon {
+          width: 32px; height: 32px;
+          border-radius: 8px;
+          display: flex; align-items: center; justify-content: center;
+          background: rgba(255,255,255,0.6);
+
+          img { width: 22px; height: 22px; }
+        }
+
+        .metal-info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+
+          .metal-title { font-size: 12px; font-weight: 700; color: #1e293b; }
+          .metal-sub { font-size: 10px; color: #64748b; }
+        }
+
+        .price-change {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 2px 7px;
+          border-radius: 20px;
+
+          &.up { background: rgba(34,197,94,0.15); color: #16a34a; }
+          &.down { background: rgba(239,68,68,0.15); color: #dc2626; }
+        }
+      }
+
+      .metal-price {
+        font-size: 20px;
+        font-weight: 800;
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 10px;
+
+        .per-gram {
+          font-size: 11px;
+          font-weight: 400;
+          opacity: 0.7;
+        }
+      }
+
+      .price-range {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 12px;
+
+        span { font-size: 9px; color: #64748b; font-weight: 500; }
+
+        .range-bar {
+          flex: 1;
+          height: 3px;
+          background: rgba(0,0,0,0.1);
+          border-radius: 2px;
+          overflow: hidden;
+
+          .range-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+          }
+        }
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 6px;
+
+        button {
+          flex: 1;
+          padding: 7px 0;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: 700;
+          border: none;
+          cursor: pointer;
+          transition: opacity 0.2s;
+
+          &:active { opacity: 0.8; }
+        }
+      }
+    }
+  }
+
+  // AI Insight Banner
+  .ai-insight-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    border: 1px solid rgba(99,102,241,0.3);
+    box-shadow: 0 4px 20px rgba(99,102,241,0.1);
+
+    .ai-icon {
+      font-size: 24px;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(99,102,241,0.15);
+      border-radius: 10px;
+    }
+
+    .ai-content {
+      flex: 1;
+
+      .ai-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        color: #818cf8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 3px;
+      }
+
+      .ai-message {
+        font-size: 12px;
+        color: rgba(255,255,255,0.8);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.5;
+      }
+    }
+
+    .ai-arrow { color: #818cf8; font-size: 20px; }
+  }
+
+  // Quick Actions
+  .quick-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+
+    .action-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      .action-icon {
+        width: 52px; height: 52px;
+        border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+
+        .material-icons { font-size: 22px; }
+
+        &.gold-action { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+        &.silver-action { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
+        &.redeem-action { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+        &.gift-action { background: linear-gradient(135deg, #ec4899, #be185d); color: #fff; }
+      }
+
+      span:last-child {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  // Transactions List
+  .transactions-list {
+    .txn-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+
+      &:last-child { border-bottom: none; }
+
+      .txn-icon {
+        width: 40px; height: 40px;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+
+        &.buy { background: rgba(34,197,94,0.12); .material-icons { color: #22c55e; } }
+        &.sell { background: rgba(239,68,68,0.12); .material-icons { color: #ef4444; } }
+
+        .material-icons { font-size: 20px; }
+      }
+
+      .txn-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .txn-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+        .txn-date { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+      }
+
+      .txn-amounts {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+
+        .txn-grams { font-size: 12px; color: var(--text-secondary); }
+        .txn-value {
+          font-size: 13px;
+          font-weight: 700;
+          margin-top: 2px;
+
+          &.buy { color: #ef4444; }
+          &.sell { color: #22c55e; }
+        }
+      }
+    }
+
+    .no-txn {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  }
+
+  // Skeleton
+  .skeleton-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--card-bg);
+    animation: shimmer 1.5s infinite;
+
+    &.portfolio-card-skeleton { height: 160px; margin-bottom: 24px; padding: 20px; }
+    &.price-card-skeleton { height: 200px; }
+
+    .skeleton-line {
+      background: linear-gradient(90deg, var(--skeleton-start), var(--skeleton-end), var(--skeleton-start));
+      background-size: 200% 100%;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      animation: shimmer 1.5s infinite;
+
+      &.short { height: 12px; width: 40%; }
+      &.tall { height: 36px; width: 70%; }
+      &.medium { height: 14px; width: 55%; }
+    }
+  }
+}
+
+// Animations
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

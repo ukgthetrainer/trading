@@ -1,0 +1,193 @@
+<!-- Dashboard Template -->
+<div class="dashboard">
+  <!-- Header Greeting -->
+  <div class="dashboard-header">
+    <div class="greeting-section">
+      <p class="greeting-time">{{ greetingTime }},</p>
+      <h2 class="user-name">{{ userName }} 👋</h2>
+      <span class="market-badge" [class.open]="marketStatus === 'OPEN'">
+        <span class="dot"></span> Market {{ marketStatus }}
+      </span>
+    </div>
+    <div class="notification-icon" routerLink="/notifications">
+      <span class="material-icons">notifications_none</span>
+      <span class="notif-dot"></span>
+    </div>
+  </div>
+
+  <!-- Portfolio Overview Card -->
+  <div class="portfolio-card" *ngIf="portfolio; else portfolioSkeleton">
+    <div class="portfolio-top">
+      <span class="portfolio-label">Total Portfolio Value</span>
+      <span class="portfolio-menu material-icons">more_horiz</span>
+    </div>
+    <div class="portfolio-value">
+      ₹{{ portfolio.currentValue | number:'1.2-2' }}
+    </div>
+    <div class="portfolio-pnl" [class.positive]="portfolio.totalPnL >= 0" [class.negative]="portfolio.totalPnL < 0">
+      <span class="pnl-arrow material-icons">{{ portfolio.totalPnL >= 0 ? 'trending_up' : 'trending_down' }}</span>
+      {{ portfolio.totalPnL >= 0 ? '+' : '' }}₹{{ portfolio.totalPnL | number:'1.2-2' }}
+      ({{ portfolio.pnlPercent | number:'1.2-2' }}%)
+    </div>
+    <div class="portfolio-breakdown">
+      <div class="breakdown-item gold">
+        <span class="metal-dot gold-dot"></span>
+        <div>
+          <span class="metal-name">Gold</span>
+          <span class="metal-grams">{{ portfolio.goldHolding | number:'1.4-4' }}g</span>
+        </div>
+        <span class="metal-value">₹{{ portfolio.goldValue | number:'1.0-0' }}</span>
+      </div>
+      <div class="breakdown-divider"></div>
+      <div class="breakdown-item silver">
+        <span class="metal-dot silver-dot"></span>
+        <div>
+          <span class="metal-name">Silver</span>
+          <span class="metal-grams">{{ portfolio.silverHolding | number:'1.4-4' }}g</span>
+        </div>
+        <span class="metal-value">₹{{ portfolio.silverValue | number:'1.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+  <ng-template #portfolioSkeleton>
+    <div class="skeleton-card portfolio-card-skeleton">
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line tall"></div>
+      <div class="skeleton-line medium"></div>
+    </div>
+  </ng-template>
+
+  <!-- Live Prices Section -->
+  <div class="section-title">
+    <h3>Live Prices</h3>
+    <span class="live-dot-wrapper"><span class="live-dot"></span>LIVE</span>
+  </div>
+
+  <div class="price-cards">
+    <!-- Gold Card -->
+    <div class="price-card gold-card" routerLink="/trade/gold" *ngIf="goldPrice; else priceSkeleton">
+      <div class="price-card-header">
+        <div class="metal-icon gold-icon">
+          <img src="assets/icons/gold-bar.svg" alt="Gold" />
+        </div>
+        <div class="metal-info">
+          <span class="metal-title">Digital Gold</span>
+          <span class="metal-sub">24K 99.9% Pure</span>
+        </div>
+        <div class="price-change" [class.up]="goldPrice.changePercent >= 0" [class.down]="goldPrice.changePercent < 0">
+          {{ goldPrice.changePercent >= 0 ? '▲' : '▼' }}
+          {{ goldPrice.changePercent | number:'1.2-2' }}%
+        </div>
+      </div>
+      <div class="metal-price">₹{{ goldPrice.price | number:'1.2-2' }}<span class="per-gram">/g</span></div>
+      <div class="price-range">
+        <span>L: ₹{{ goldPrice.low24h | number:'1.0-0' }}</span>
+        <div class="range-bar">
+          <div class="range-fill" [style.width.%]="getRangePercent(goldPrice)"></div>
+        </div>
+        <span>H: ₹{{ goldPrice.high24h | number:'1.0-0' }}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-buy" (click)="navigateToBuy('GOLD', $event)">Buy</button>
+        <button class="btn-sell" (click)="navigateToSell('GOLD', $event)">Sell</button>
+      </div>
+    </div>
+
+    <!-- Silver Card -->
+    <div class="price-card silver-card" routerLink="/trade/silver" *ngIf="silverPrice; else priceSkeleton">
+      <div class="price-card-header">
+        <div class="metal-icon silver-icon">
+          <img src="assets/icons/silver-bar.svg" alt="Silver" />
+        </div>
+        <div class="metal-info">
+          <span class="metal-title">Digital Silver</span>
+          <span class="metal-sub">99.9% Pure</span>
+        </div>
+        <div class="price-change" [class.up]="silverPrice.changePercent >= 0" [class.down]="silverPrice.changePercent < 0">
+          {{ silverPrice.changePercent >= 0 ? '▲' : '▼' }}
+          {{ silverPrice.changePercent | number:'1.2-2' }}%
+        </div>
+      </div>
+      <div class="metal-price">₹{{ silverPrice.price | number:'1.2-2' }}<span class="per-gram">/g</span></div>
+      <div class="price-range">
+        <span>L: ₹{{ silverPrice.low24h | number:'1.0-0' }}</span>
+        <div class="range-bar">
+          <div class="range-fill" [style.width.%]="getRangePercent(silverPrice)"></div>
+        </div>
+        <span>H: ₹{{ silverPrice.high24h | number:'1.0-0' }}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-buy" (click)="navigateToBuy('SILVER', $event)">Buy</button>
+        <button class="btn-sell" (click)="navigateToSell('SILVER', $event)">Sell</button>
+      </div>
+    </div>
+    <ng-template #priceSkeleton>
+      <div class="skeleton-card price-card-skeleton"></div>
+    </ng-template>
+  </div>
+
+  <!-- AI Advisor Insight -->
+  <div class="ai-insight-banner" routerLink="/ai-advisor">
+    <div class="ai-icon">🤖</div>
+    <div class="ai-content">
+      <span class="ai-label">AI Market Insight</span>
+      <p class="ai-message">{{ aiInsight || 'Analyzing market trends...' }}</p>
+    </div>
+    <span class="material-icons ai-arrow">chevron_right</span>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title"><h3>Quick Actions</h3></div>
+  <div class="quick-actions">
+    <div class="action-btn" routerLink="/trade/gold">
+      <div class="action-icon gold-action">
+        <span class="material-icons">shopping_cart</span>
+      </div>
+      <span>Buy Gold</span>
+    </div>
+    <div class="action-btn" routerLink="/trade/silver">
+      <div class="action-icon silver-action">
+        <span class="material-icons">shopping_cart</span>
+      </div>
+      <span>Buy Silver</span>
+    </div>
+    <div class="action-btn" routerLink="/portfolio/redeem">
+      <div class="action-icon redeem-action">
+        <span class="material-icons">local_shipping</span>
+      </div>
+      <span>Redeem</span>
+    </div>
+    <div class="action-btn" routerLink="/portfolio/gift">
+      <div class="action-icon gift-action">
+        <span class="material-icons">card_giftcard</span>
+      </div>
+      <span>Gift</span>
+    </div>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="section-title">
+    <h3>Recent Transactions</h3>
+    <a routerLink="/transactions" class="see-all">See All</a>
+  </div>
+  <div class="transactions-list">
+    <div class="txn-item" *ngFor="let txn of recentTransactions">
+      <div class="txn-icon" [class.buy]="txn.type === 'BUY'" [class.sell]="txn.type === 'SELL'">
+        <span class="material-icons">{{ txn.type === 'BUY' ? 'add_circle' : 'remove_circle' }}</span>
+      </div>
+      <div class="txn-info">
+        <span class="txn-title">{{ txn.type === 'BUY' ? 'Bought' : 'Sold' }} {{ txn.metalType }}</span>
+        <span class="txn-date">{{ txn.createdAt | date:'dd MMM, hh:mm a' }}</span>
+      </div>
+      <div class="txn-amounts">
+        <span class="txn-grams">{{ txn.quantityGrams | number:'1.4-4' }}g</span>
+        <span class="txn-value" [class.buy]="txn.type === 'BUY'" [class.sell]="txn.type === 'SELL'">
+          {{ txn.type === 'BUY' ? '-' : '+' }}₹{{ txn.totalAmount | number:'1.0-0' }}
+        </span>
+      </div>
+    </div>
+    <div class="no-txn" *ngIf="recentTransactions.length === 0">
+      <p>No transactions yet. Start investing!</p>
+    </div>
+  </div>
+</div>

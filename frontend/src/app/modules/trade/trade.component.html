@@ -1,0 +1,184 @@
+<!-- Trade Component Template -->
+<div class="trade-page" [class.gold]="metalType === 'GOLD'" [class.silver]="metalType === 'SILVER'">
+
+  <!-- Metal Header -->
+  <div class="trade-header" [style.background]="metalGradient">
+    <button class="back-btn" (click)="router.navigate(['/dashboard'])">
+      <span class="material-icons">arrow_back_ios</span>
+    </button>
+    <div class="header-info">
+      <h2>{{ metalType === 'GOLD' ? '🥇 Digital Gold' : '🥈 Digital Silver' }}</h2>
+      <p class="purity">{{ metalType === 'GOLD' ? '24K · 99.9% Pure' : '99.9% Pure' }}</p>
+    </div>
+    <div class="price-timer">
+      <span class="timer-label">Refreshes in</span>
+      <span class="timer-value">{{ priceRefreshCountdown }}s</span>
+    </div>
+  </div>
+
+  <!-- Live Price -->
+  <div class="live-price-bar">
+    <div class="price-display">
+      <span class="price-label">Live Price</span>
+      <span class="price-value">₹{{ currentPrice | number:'1.2-2' }}<small>/g</small></span>
+    </div>
+    <div class="price-includes">
+      <span>Incl. all taxes</span>
+    </div>
+  </div>
+
+  <!-- Trade Mode Toggle (Buy/Sell) -->
+  <div class="trade-mode-toggle">
+    <button [class.active]="tradeMode === 'BUY'" (click)="tradeMode = 'BUY'">
+      <span class="material-icons">add_circle_outline</span> Buy
+    </button>
+    <button [class.active]="tradeMode === 'SELL'" (click)="tradeMode = 'SELL'">
+      <span class="material-icons">remove_circle_outline</span> Sell
+    </button>
+  </div>
+
+  <!-- Wallet / Holding Info -->
+  <div class="balance-info">
+    <div class="balance-item" *ngIf="tradeMode === 'BUY'">
+      <span class="material-icons">account_balance_wallet</span>
+      <div>
+        <span class="bal-label">Wallet Balance</span>
+        <span class="bal-value">₹{{ walletBalance | number:'1.2-2' }}</span>
+      </div>
+    </div>
+    <div class="balance-item" *ngIf="tradeMode === 'SELL'">
+      <span class="material-icons">savings</span>
+      <div>
+        <span class="bal-label">Available Holdings</span>
+        <span class="bal-value">{{ availableGrams | number:'1.4-4' }}g</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade Form -->
+  <div class="trade-form-card">
+    <form [formGroup]="tradeForm">
+
+      <!-- Input Mode Toggle -->
+      <div class="input-mode-bar">
+        <span class="mode-label">Enter in</span>
+        <div class="mode-toggle">
+          <span [class.active]="inputMode === 'AMOUNT'" (click)="inputMode === 'GRAMS' && toggleInputMode()">₹ Amount</span>
+          <span class="divider">|</span>
+          <span [class.active]="inputMode === 'GRAMS'" (click)="inputMode === 'AMOUNT' && toggleInputMode()">Grams</span>
+        </div>
+      </div>
+
+      <!-- Amount Input -->
+      <div class="amount-input-wrapper">
+        <span class="input-prefix" *ngIf="inputMode === 'AMOUNT'">₹</span>
+        <input
+          type="number"
+          formControlName="inputValue"
+          [placeholder]="inputMode === 'AMOUNT' ? 'Enter amount' : 'Enter grams (e.g. 0.5)'"
+          class="amount-input"
+          inputmode="decimal"
+        />
+        <span class="input-suffix" *ngIf="inputMode === 'GRAMS'">g</span>
+      </div>
+
+      <!-- Preset Amounts (Buy mode only) -->
+      <div class="preset-amounts" *ngIf="tradeMode === 'BUY' && inputMode === 'AMOUNT'">
+        <button type="button" *ngFor="let amt of [100, 500, 1000, 5000]" (click)="setPresetAmount(amt)">
+          ₹{{ amt | number }}
+        </button>
+      </div>
+
+      <!-- Trade Breakdown -->
+      <div class="trade-breakdown" *ngIf="estimatedAmount > 0">
+        <div class="breakdown-row">
+          <span>{{ tradeMode === 'BUY' ? 'You will get' : 'You will sell' }}</span>
+          <span class="highlight">{{ estimatedGrams | number:'1.4-4' }}g of {{ metalType }}</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Metal value</span>
+          <span>₹{{ estimatedAmount | number:'1.2-2' }}</span>
+        </div>
+        <div class="breakdown-row">
+          <span>GST (3%)</span>
+          <span>₹{{ gst | number:'1.2-2' }}</span>
+        </div>
+        <div class="breakdown-row total">
+          <span>{{ tradeMode === 'BUY' ? 'Total payable' : 'You receive' }}</span>
+          <span class="total-amount">₹{{ totalPayable | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="button"
+        class="trade-submit-btn"
+        [class.buy]="tradeMode === 'BUY'"
+        [class.sell]="tradeMode === 'SELL'"
+        [disabled]="tradeForm.invalid || estimatedAmount <= 0 || isProcessing"
+        (click)="openConfirmModal()"
+      >
+        <span *ngIf="!isProcessing">
+          {{ tradeMode === 'BUY' ? 'Buy' : 'Sell' }} {{ metalType }}
+        </span>
+        <span *ngIf="isProcessing" class="loading-spinner"></span>
+      </button>
+
+      <!-- Security Note -->
+      <p class="security-note">
+        <span class="material-icons">verified_user</span>
+        Secured by SafeGold · 24K certified
+      </p>
+
+    </form>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" *ngIf="showConfirmModal" (click)="showConfirmModal = false">
+    <div class="confirm-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Confirm {{ tradeMode === 'BUY' ? 'Purchase' : 'Sale' }}</h3>
+        <button (click)="showConfirmModal = false">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <div class="modal-metal-badge" [style.background]="metalGradient">
+        <span>{{ metalType === 'GOLD' ? '🥇' : '🥈' }}</span>
+        <span>{{ estimatedGrams | number:'1.4-4' }}g of {{ metalType }}</span>
+      </div>
+
+      <div class="modal-details">
+        <div class="detail-row">
+          <span>Price per gram</span>
+          <span>₹{{ currentPrice | number:'1.2-2' }}</span>
+        </div>
+        <div class="detail-row">
+          <span>Metal value</span>
+          <span>₹{{ estimatedAmount | number:'1.2-2' }}</span>
+        </div>
+        <div class="detail-row">
+          <span>GST (3%)</span>
+          <span>₹{{ gst | number:'1.2-2' }}</span>
+        </div>
+        <div class="detail-row total">
+          <span>{{ tradeMode === 'BUY' ? 'Total payable' : 'You receive' }}</span>
+          <strong>₹{{ totalPayable | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <p class="modal-warning">
+        Price is locked for <strong>{{ priceRefreshCountdown }}s</strong>. 
+        Transaction is final and non-reversible.
+      </p>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="showConfirmModal = false">Cancel</button>
+        <button class="btn-confirm" (click)="confirmTrade()" [disabled]="isProcessing">
+          {{ tradeMode === 'BUY' ? 'Confirm Buy' : 'Confirm Sell' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
